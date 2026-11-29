@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ViewTransitions } from "next-view-transitions";
 
 export const metadata: Metadata = {
   title: "Nox Lupi",
@@ -8,12 +9,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr">
-      <body>
-        <div className="full-screen">
-          {children}
-        </div>
-      </body>
-    </html>
+    <ViewTransitions>
+      <html lang="fr">
+        <body>
+          <div className="full-screen">
+            {children}
+          </div>
+        </body>
+      </html>
+    </ViewTransitions>
   );
 }

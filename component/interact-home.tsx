@@ -3,6 +3,7 @@
 import { Love_Light } from "next/font/google";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useTransitionRouter } from "next-view-transitions";
 
 const loveLightFont = Love_Light({
   weight: "400",
@@ -12,6 +13,8 @@ const loveLightFont = Love_Light({
 type Direction = 'left' | 'middle' | 'right'
 
 export default function InteractHome() {
+  const router = useTransitionRouter();
+
   const [direction, setDirection] = useState<Direction>('middle')
   const [position, setPosition] = useState(0)
 
@@ -21,36 +24,95 @@ export default function InteractHome() {
     if (direction === 'right') setPosition(200);
   }, [direction])
 
+  function transitionInOut() {
+    document.documentElement.animate(
+      [
+        {
+          opacity: 1,
+          transform: "translateY(0)"
+        },
+        {
+          opacity: .2,
+          transform: "translateY(-35%)"
+        }
+      ], {
+        duration: 1500,
+        easing: "ease-in-out",
+        fill: "forwards",
+        pseudoElement: "::view-transition-old(root)"
+      }
+    )
+
+    document.documentElement.animate(
+      [
+        {
+          clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)"
+        },
+        {
+          clipPath: "polygon(0% 100%, 100% 100%, 100% 0%, 0% 0%)"
+        }
+      ], {
+        duration: 1500,
+        easing: "ease-in-out",
+        fill: "forwards",
+        pseudoElement: "::view-transition-new(root)"
+      }
+    )
+  }
+
   return (
     <div className="flex items-end">
-      <Image 
-        src="/feu-gauche-accueil.png"
-        alt="Feu gauche" 
-        width={336} 
-        height={277}
-        onMouseEnter={() => setDirection('left')}
-        onMouseLeave={() => setDirection('middle')}
-        className="opacity-50 -mx-10 hover:opacity-100 hover:cursor-pointer transition-opacity"
-      />
+      <a 
+        href="/selection"
+        onClick={(e) => {
+          e.preventDefault();
+          router.push("/selection", {
+            onTransitionReady: transitionInOut,
+          })
+        }}
+      >
+        <Image 
+          src="/feu-gauche-accueil.png"
+          alt="Feu gauche" 
+          width={336} 
+          height={277}
+          loading="eager"
+          onMouseEnter={() => setDirection('left')}
+          onMouseLeave={() => setDirection('middle')}
+          className="opacity-50 -mx-10 hover:opacity-100 hover:cursor-pointer transition-opacity"
+        />
+      </a>
       <h3 className={`${loveLightFont.className} text-4xl mb-40`}>Meute</h3>
       <Image
         src="/perso-accueil.png"
         alt="Personnage"
         width={83}
         height={84}
+        loading="eager"
         className={`h-24 w-24 mb-20 relative transition-all pointer-events-none`}
         style={{ left:position }}
       />
       <h3 className={`${loveLightFont.className} text-4xl mb-40`}>Solitaire</h3>
-      <Image 
-        src="/feu-droit-accueil.png"
-        alt="Feu gauche" 
-        width={336} 
-        height={277} 
-        onMouseEnter={() => setDirection('right')}
-        onMouseLeave={() => setDirection('middle')}
-        className="opacity-50 -mx-10 hover:opacity-100 hover:cursor-pointer transition-opacity"
-      />
+      
+      <a 
+        href="/selection"
+        onClick={(e) => {
+          e.preventDefault();
+          router.push("/selection", {
+            onTransitionReady: transitionInOut,
+          })
+        }}
+      >
+        <Image 
+          src="/feu-droit-accueil.png"
+          alt="Feu gauche" 
+          width={336} 
+          height={277} 
+          onMouseEnter={() => setDirection('right')}
+          onMouseLeave={() => setDirection('middle')}
+          className="opacity-50 -mx-10 hover:opacity-100 hover:cursor-pointer transition-opacity"
+        />
+      </a>
     </div>
   )
 }
