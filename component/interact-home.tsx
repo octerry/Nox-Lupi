@@ -64,6 +64,7 @@ export default function InteractHome() {
     <div className="flex items-end">
       <a 
         href="/selection"
+        className="opacity-50 -mx-10 hover:opacity-100 hover:cursor-pointer transition-opacity"
         onClick={(e) => {
           e.preventDefault();
           router.push("/selection", {
@@ -79,7 +80,6 @@ export default function InteractHome() {
           loading="eager"
           onMouseEnter={() => setDirection('left')}
           onMouseLeave={() => setDirection('middle')}
-          className="opacity-50 -mx-10 hover:opacity-100 hover:cursor-pointer transition-opacity"
         />
       </a>
       <h3 className={`${loveLightFont.className} text-4xl mb-40`}>Meute</h3>
@@ -93,9 +93,9 @@ export default function InteractHome() {
         style={{ left:position }}
       />
       <h3 className={`${loveLightFont.className} text-4xl mb-40`}>Solitaire</h3>
-      
       <a 
         href="/selection"
+        className="opacity-50 -mx-10 hover:opacity-100 hover:cursor-pointer transition-opacity"
         onClick={(e) => {
           e.preventDefault();
           router.push("/selection", {
@@ -110,7 +110,6 @@ export default function InteractHome() {
           height={277} 
           onMouseEnter={() => setDirection('right')}
           onMouseLeave={() => setDirection('middle')}
-          className="opacity-50 -mx-10 hover:opacity-100 hover:cursor-pointer transition-opacity"
         />
       </a>
     </div>

@@ -1,5 +1,6 @@
 import { Love_Light, Montez } from "next/font/google"
 import Image from "next/image"
+import TopButton from "@/component/top-button"
 import bg from '@/public/fond-nuit.png'
 import "@/modules/selection.css"
 
@@ -23,6 +24,7 @@ export default function Selection() {
             }}
         >
             <div className="vignette absolute noise w-full h-full"></div>
+            <TopButton type={["settings", "back"]} backLink='/' />
             <h1 className={`${montezFont.className} text-6xl mb-28 z-10`}>Jeu en ligne</h1>
             <div className="flex items-center z-10 gap-20">
                 <div className="text-center">
