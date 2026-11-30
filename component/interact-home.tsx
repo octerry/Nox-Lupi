@@ -29,11 +29,12 @@ export default function InteractHome() {
       [
         {
           opacity: 1,
-          transform: "translateY(0)"
+          transform: "none",
+          filter: "none"
         },
         {
-          opacity: .2,
-          transform: "translateY(-35%)"
+          transform: "scale(2) translateY(25%)",
+          filter: "grayscale(1) contrast(1)"
         }
       ], {
         duration: 1500,
@@ -46,10 +47,13 @@ export default function InteractHome() {
     document.documentElement.animate(
       [
         {
-          clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)"
+          filter: "grayscale(1)",
+          opacity: 0,
+          transform: "none"
         },
         {
-          clipPath: "polygon(0% 100%, 100% 100%, 100% 0%, 0% 0%)"
+          opacity: 1,
+          filter: "none"
         }
       ], {
         duration: 1500,

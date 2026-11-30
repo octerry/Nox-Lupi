@@ -23,12 +23,14 @@ export default function TopButton({ type, backLink = null }:Props) {
         document.documentElement.animate(
         [
             {
-            opacity: 1,
-            transform: "translateY(0)"
+                opacity: 1,
+                transform: "scale(1)",
+                filter: "none"
             },
             {
-            opacity: .2,
-            transform: "translateY(-35%)"
+                opacity: 0,
+                transform: "scaleX(2)",
+                filter: "blur(20px)"
             }
         ], {
             duration: 1500,
@@ -41,13 +43,15 @@ export default function TopButton({ type, backLink = null }:Props) {
         document.documentElement.animate(
         [
             {
-            clipPath: "polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)"
+                opacity: 0,
+                filter: "blur(5px) grayscale(1)"
             },
             {
-            clipPath: "polygon(0% 100%, 100% 100%, 100% 0%, 0% 0%)"
+                opacity: 1,
+                filter: "none"
             }
         ], {
-            duration: 1500,
+            duration: 1000,
             easing: "ease-in-out",
             fill: "forwards",
             pseudoElement: "::view-transition-new(root)"
